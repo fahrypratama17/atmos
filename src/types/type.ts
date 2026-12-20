@@ -45,3 +45,10 @@ export interface WeatherResponse {
   hourly: HourlyWeather;
   daily: DailyWeather;
 }
+
+export interface WeatherIconProps {
+  code: number;
+  isDay?: boolean;
+  size?: number;
+  className?: string;
+}
