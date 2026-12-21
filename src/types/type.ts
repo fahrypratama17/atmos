@@ -35,8 +35,8 @@ export interface DailyWeather {
   temperature_2m_max: number[];
   temperature_2m_min: number[];
   precipitation_probability_max: number[];
-  sunrise: number[];
-  sunset: number[];
+  sunrise: string[];
+  sunset: string[];
 }
 
 export interface WeatherResponse {
