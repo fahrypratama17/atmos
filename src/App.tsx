@@ -1,5 +1,3 @@
-import { useState } from 'react';
-import type { Location } from './types/type';
 import { useWeather } from './hooks/useWeather';
 import Header from './components/Header';
 import PageHeading from './components/PageHeading';

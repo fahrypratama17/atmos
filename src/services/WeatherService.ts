@@ -8,7 +8,7 @@ const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search';
 
 const WEATHER_URL = 'https://api.open-meteo.com/v1/forecast';
 
-export async function searchCity(city: string): Promise<Location[]> {
+export async function searchCity(city: string, signal?: AbortSignal): Promise<Location[]> {
   const params = new URLSearchParams({
     name: city,
     count: '5',
@@ -16,7 +16,7 @@ export async function searchCity(city: string): Promise<Location[]> {
     format: 'json',
   });
 
-  const response = await fetch(`${GEOCODING_URL}?${params.toString()}`);
+  const response = await fetch(`${GEOCODING_URL}?${params.toString()}`, {signal});
 
   if (!response.ok) {
     throw new Error('Failed to search for cities.');
