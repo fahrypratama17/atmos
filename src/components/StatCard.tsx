@@ -33,7 +33,7 @@ const StatCard = ({
 
       {progress !== undefined && (
         <div className="progress-track">
-          <div className="progress-fill" style={{ width: `${progress}` }} />
+          <div className="progress-fill" style={{ width: `${progress}%` }} />
         </div>
       )}
 

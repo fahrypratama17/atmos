@@ -20,7 +20,7 @@ const WeatherHighlights = ({ weather }: WeatherHighlightsProps) => {
         icon={Droplet}
         label="Humidity"
         value={current.relative_humidity_2m}
-        unit="%"
+        unit=" %"
         progress={current.relative_humidity_2m}
       ></StatCard>
 
@@ -36,7 +36,7 @@ const WeatherHighlights = ({ weather }: WeatherHighlightsProps) => {
         icon={Thermometer}
         label="Feels like"
         value={formatTemperature(current.apparent_temperature)}
-        unit="C"
+        unit=" C"
         description="Apparent temperature"
       ></StatCard>
 
@@ -44,7 +44,7 @@ const WeatherHighlights = ({ weather }: WeatherHighlightsProps) => {
         icon={Umbrella}
         label="Chance of rain"
         value={rainChance ?? '-'}
-        unit="%"
+        unit=" %"
         description="Current forecast hour"
       ></StatCard>
     </section>
