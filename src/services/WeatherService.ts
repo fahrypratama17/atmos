@@ -1,30 +1,46 @@
-import type {
-  GeocodingResponse,
-  Location,
-  WeatherResponse,
-} from '../types/type';
+import {
+  CitySearchSchema,
+  GeocodingResponseSchema,
+  WeatherResponseSchema,
+} from '../schemas/weatherSchema';
+import type { Location, WeatherResponse } from '../types/type';
 
 const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search';
 
 const WEATHER_URL = 'https://api.open-meteo.com/v1/forecast';
 
-export async function searchCity(city: string, signal?: AbortSignal): Promise<Location[]> {
+export async function searchCity(
+  city: string,
+  signal?: AbortSignal,
+): Promise<Location[]> {
+  const validateCity = CitySearchSchema.safeParse(city);
+
+  if (!validateCity.success) {
+    throw new Error(validateCity.error.issues[0].message);
+  }
+
   const params = new URLSearchParams({
-    name: city,
+    name: validateCity.data,
     count: '5',
     language: 'en',
     format: 'json',
   });
 
-  const response = await fetch(`${GEOCODING_URL}?${params.toString()}`, {signal});
+  const response = await fetch(`${GEOCODING_URL}?${params.toString()}`, {
+    signal,
+  });
 
   if (!response.ok) {
     throw new Error('Failed to search for cities.');
   }
 
-  const data: GeocodingResponse = await response.json();
+  const result = GeocodingResponseSchema.safeParse(await response.json());
 
-  return data.results ?? [];
+  if (!result.success) {
+    throw new Error('Invalid city response from API');
+  }
+
+  return result.data.results;
 }
 
 export async function getWeather(
@@ -73,6 +89,11 @@ export async function getWeather(
     throw new Error('Failed to fetch weather data.');
   }
 
-  const data: WeatherResponse = await response.json();
-  return data;
+  const result = WeatherResponseSchema.safeParse(await response.json());
+
+  if (!result.success) {
+    throw new Error("Invalid weather response from API")
+  }
+
+  return result.data;
 }
