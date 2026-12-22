@@ -13,23 +13,24 @@ const CurrentWeather = ({ weather }: CurrentWeatherProps) => {
   return (
     <section className={`hero-card ${isDay ? 'day-theme' : 'night-theme'}`}>
       <div className="hero-content">
-        <span className="hero-label">Current weather</span>
+        <p className="hero-label">Current weather</p>
       </div>
 
       <div className="current-temperature">
         {formatTemperature(current.temperature_2m)}
 
-        <span>C</span>
+        <p>C</p>
       </div>
 
       <h2>{getWeatherDescription(current.weather_code)}</h2>
 
-      <p>Feels like {formatTemperature(current.apparent_temperature)}</p>
 
       <div className="temperature-range">
-        <span>High {formatTemperature(daily.temperature_2m_max[0])}</span>
+        <p>Feels like {formatTemperature(current.apparent_temperature)}</p>
 
-        <span>Low {formatTemperature(daily.temperature_2m_min[0])}</span>
+        <p>High {formatTemperature(daily.temperature_2m_max[0])}</p>
+
+        <p>Low {formatTemperature(daily.temperature_2m_min[0])}</p>
       </div>
 
       <div className="hero-visual">
