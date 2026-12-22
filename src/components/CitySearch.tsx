@@ -30,7 +30,7 @@ const CitySearch = ({ onSelectCity }: CitySearchProps) => {
           onChange={(event) => handleQueryChange(event.target.value)}
         />
 
-        <button type="submit" disabled={searching || !query.trim}>
+        <button type="submit" disabled={searching || !query.trim()}>
           {searching ? <LoaderCircle size={17} className="spin" /> : 'Search'}
         </button>
       </form>

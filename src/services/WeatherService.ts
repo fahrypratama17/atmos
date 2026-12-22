@@ -24,7 +24,7 @@ export async function searchCity(city: string): Promise<Location[]> {
 
   const data: GeocodingResponse = await response.json();
 
-  return data.result ?? [];
+  return data.results ?? [];
 }
 
 export async function getWeather(

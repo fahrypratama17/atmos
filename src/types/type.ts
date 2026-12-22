@@ -8,7 +8,7 @@ export interface Location {
 }
 
 export interface GeocodingResponse {
-  result?: Location[];
+  results?: Location[];
 }
 
 export interface CurrentWeather {
