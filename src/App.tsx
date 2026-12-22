@@ -10,6 +10,7 @@ import WeatherHighlights from './components/WeatherHighlights';
 import HourlyForecast from './components/HourlyForecast';
 import DailyForecast from './components/DailyForecast';
 import SunDayLight from './components/SunDayLight';
+import './App.css';
 
 const Default_loc: Location = {
   id: 1642911,
@@ -44,13 +45,13 @@ const App = () => {
           <>
             <CurrentWeather weather={weather} />
 
-            <WeatherHighlights weather={weather}/>
+            <WeatherHighlights weather={weather} />
 
             <HourlyForecast weather={weather} />
 
-            <div className='bottom-grid'>
+            <div className="bottom-grid">
               <DailyForecast weather={weather} />
-              <SunDayLight weather={weather}/>
+              <SunDayLight weather={weather} />
             </div>
           </>
         )}
