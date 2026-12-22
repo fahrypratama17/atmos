@@ -1,61 +1,16 @@
-import { useState, type FormEvent } from 'react';
-import type { Location } from '../types/type';
+import { useQuery } from '@tanstack/react-query';
 import { searchCity } from '../services/WeatherService';
 
-export function useCitySearch(onSelectCity: (city: Location) => void) {
-  const [query, setQuery] = useState('');
-  const [cities, setCitites] = useState<Location[]>([]);
-  const [searching, setSearching] = useState(false);
-  const [searchError, setSearchError] = useState<string | null>(null);
+export function useCitySearch(city: string) {
+  const keyword = city.trim();
 
-  async function handleSearch(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  return useQuery({
+    queryKey: ['cities', keyword.toLowerCase()],
 
-    if (!query.trim() || searching) return;
+    queryFn: ({ signal }) => searchCity(keyword, signal),
 
-    setSearching(true);
-    setSearchError(null);
-    setCitites([]);
+    enabled: keyword.length >= 2,
 
-    try {
-      const results = await searchCity(query.trim());
-
-      if (results.length === 0) {
-        setSearchError('No matching city found.');
-        return;
-      }
-
-      setCitites(results);
-    } catch (err) {
-      setSearchError(
-        err instanceof Error ? err.message : 'Failed to search city.',
-      );
-    } finally {
-      setSearching(false);
-    }
-  }
-
-  function handleQueryChange(value: string) {
-    setQuery(value);
-    setSearchError(null);
-    setCitites([]);
-  }
-
-  function handleSelectCity(city: Location) {
-    onSelectCity(city);
-
-    setCitites([]);
-    setQuery('');
-    setSearchError(null);
-  }
-
-  return {
-    query,
-    cities,
-    searching,
-    searchError,
-    handleSearch,
-    handleQueryChange,
-    handleSelectCity,
-  };
+    staleTime: 10 * 60 * 1000,
+  });
 }
