@@ -11,17 +11,11 @@ import HourlyForecast from './components/HourlyForecast';
 import DailyForecast from './components/DailyForecast';
 import SunDayLight from './components/SunDayLight';
 import './App.css';
-
-const Default_loc: Location = {
-  id: 1642911,
-  name: 'Jakarta',
-  latitude: -6.2088,
-  longitude: 106.8456,
-  country: 'Indonesia',
-};
+import { useWeatherStore } from './stores/weatherStore';
 
 const App = () => {
-  const [location, setLocation] = useState<Location>(Default_loc);
+  const location = useWeatherStore((state) => state.location);
+  const setLocation = useWeatherStore((state) => state.setLocation);
   const { weather, loading, error, refreshWeather } = useWeather(location);
 
   return (
