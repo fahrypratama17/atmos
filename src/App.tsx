@@ -1,4 +1,5 @@
 import { useWeather } from './hooks/useWeather';
+import { useWeatherStore } from './stores/weatherStore';
 import Header from './components/Header';
 import PageHeading from './components/PageHeading';
 import Footer from './components/Footer';
@@ -9,7 +10,6 @@ import HourlyForecast from './components/HourlyForecast';
 import DailyForecast from './components/DailyForecast';
 import SunDayLight from './components/SunDayLight';
 import './App.css';
-import { useWeatherStore } from './stores/weatherStore';
 
 const App = () => {
   const location = useWeatherStore((state) => state.location);
