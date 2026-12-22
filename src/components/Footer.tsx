@@ -1,7 +1,7 @@
 const Footer = () => {
   return (
     <footer className="footer">
-      <span>ATMOS</span>
+      <span>ATMOS </span>
 
       <span>
         Weather data by{' '}
