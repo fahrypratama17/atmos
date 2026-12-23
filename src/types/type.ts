@@ -22,3 +22,17 @@ export interface HourlyChartData {
   temperature: number | null;
   rainChance: number | null;
 }
+
+export type RainRisk = "low" | "moderate" | "high"
+
+export interface RainHour {
+  time: string;
+  probability: number;
+}
+
+export interface RainOutlookResult {
+  hours: RainHour[];
+  maxProbability: number;
+  peakTime: string;
+  risk: RainRisk;
+}
