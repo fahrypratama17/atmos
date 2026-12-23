@@ -14,3 +14,11 @@ export interface WeatherIconProps {
   size?: number;
   className?: string;
 }
+
+export type ChartRange = 12 | 24 | 48
+
+export interface HourlyChartData {
+  time: string;
+  temperature: number | null;
+  rainChance: number | null;
+}
