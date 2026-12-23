@@ -50,7 +50,7 @@ const CitySearch = ({ onSelectCity }: CitySearchProps) => {
                 <strong>{city.name}</strong>
 
                 <small>
-                  {[city.admin, city.country].filter(Boolean).join(', ')}
+                  {[city.admin1, city.country].filter(Boolean).join(', ')}
                 </small>
               </div>
             </button>
