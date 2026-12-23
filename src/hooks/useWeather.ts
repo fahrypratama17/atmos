@@ -5,8 +5,14 @@ import type { Location } from '../types/type';
 export function useWeather(location: Location) {
   const query = useQuery({
     queryKey: ['weather', location.latitude, location.longitude],
-    queryFn: ({ signal }) =>
-      getWeather(location.latitude, location.longitude, signal),
+    queryFn: ({ signal }) => {
+      if (!location) {
+        throw new Error('Location is required');
+      }
+      return getWeather(location.latitude, location.longitude, signal);
+    },
+
+    enabled: location !== null,
     staleTime: 5 * 60 * 1000,
   });
 
