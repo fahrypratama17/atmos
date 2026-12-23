@@ -49,7 +49,7 @@ const CityComparison = () => {
             {availableCities.map((city) => (
               <button
                 key={city.id}
-                className="comparison-city-options"
+                className="comparison-city-option"
                 onClick={() => selectComparisonCity(city)}
               >
                 <MapPin /> {city.name}
