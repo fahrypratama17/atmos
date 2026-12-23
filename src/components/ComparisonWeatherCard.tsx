@@ -115,7 +115,7 @@ const ComparisonWeatherCard = ({
               </strong>
             </div>
 
-            <div className="comparsion-stat">
+            <div className="comparison-stat">
               <p>Lowest temperature</p>
 
               <strong>

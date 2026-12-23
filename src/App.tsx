@@ -11,6 +11,7 @@ import DailyForecast from './components/DailyForecast';
 import SunDayLight from './components/SunDayLight';
 import './App.css';
 import FavoriteCities from './components/FavoriteCities';
+import CityComparison from './components/CityComparison';
 
 const App = () => {
   const location = useWeatherStore((state) => state.location);
@@ -50,6 +51,8 @@ const App = () => {
             </div>
           </>
         )}
+
+        <CityComparison />
       </main>
 
       <Footer />
