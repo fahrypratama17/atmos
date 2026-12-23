@@ -61,7 +61,6 @@ a:focus-visible {
   padding: 0 48px;
 }
 
-
 .header {
   display: flex;
   align-items: center;
@@ -773,5 +772,155 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .spin {
     animation: none;
+  }
+}
+
+.favorite-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 11px 16px;
+
+  background: var(--surface);
+  color: var(--muted);
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.favorite-button:hover {
+  color: #fbbf24;
+  border-color: #fbbf24;
+}
+
+.favorite-button.is-favorite {
+  background: #fbbf2412;
+  color: #fbbf24;
+  border-color: #fbbf2450;
+}
+
+.favorite-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.favorite-city {
+  display: flex;
+  align-items: center;
+
+  background: #1a2639;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  overflow: hidden;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.favorite-city:hover {
+  border-color: var(--primary);
+}
+
+.favorite-city.active-city {
+  border-color: var(--primary);
+  background: #243b5b;
+}
+
+.favorite-city-select {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 14px;
+
+  border: none;
+  background: transparent;
+  color: var(--text);
+
+  text-align: left;
+}
+
+.favorite-city-select > svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.favorite-city-select > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.favorite-city-select strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.favorite-city-select small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.favorite-city-remove {
+  display: grid;
+  place-items: center;
+
+  width: 34px;
+  min-height: 44px;
+
+  padding: 6px;
+
+  background: transparent;
+  color: var(--muted);
+
+  border: none;
+  border-left: 1px solid var(--border);
+
+  transition: color 0.2s ease;
+}
+
+.favorite-city-remove:hover {
+  color: #f87171;
+}
+
+.favorite-empty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 16px;
+
+  color: var(--muted);
+  font-size: 13px;
+
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}
+
+
+@media (max-width: 600px) {
+  .favorite-button {
+    padding: 10px;
+  }
+
+  .favorite-button span {
+    display: none;
+  }
+
+  .favorite-list {
+    gap: 8px;
   }
 }

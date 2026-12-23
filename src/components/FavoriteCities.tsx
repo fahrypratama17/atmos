@@ -8,8 +8,8 @@ const FavoriteCities = () => {
   const removeFavorite = useWeatherStore((state) => state.removeFavorite);
 
   return (
-    <section>
-      <div>
+    <section className='panel favorite-panel'>
+      <div className='section-heading'>
         <h2>Favorite Cities</h2>
 
         <p>{favorites.length} cities</p>

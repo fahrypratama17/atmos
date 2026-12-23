@@ -10,6 +10,7 @@ import HourlyForecast from './components/HourlyForecast';
 import DailyForecast from './components/DailyForecast';
 import SunDayLight from './components/SunDayLight';
 import './App.css';
+import FavoriteCities from './components/FavoriteCities';
 
 const App = () => {
   const location = useWeatherStore((state) => state.location);
@@ -26,6 +27,8 @@ const App = () => {
 
       <main className="dashboard">
         <PageHeading location={location} time={weather?.current.time} />
+
+        <FavoriteCities />
 
         <WeatherStatus
           loading={loading}
