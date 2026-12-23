@@ -2,9 +2,9 @@ import { useQuery } from '@tanstack/react-query';
 import { getWeather } from '../services/WeatherService';
 import type { Location } from '../types/type';
 
-export function useWeather(location: Location) {
+export function useWeather(location: Location | null) {
   const query = useQuery({
-    queryKey: ['weather', location.latitude, location.longitude],
+    queryKey: ['weather', location?.latitude, location?.longitude],
     queryFn: ({ signal }) => {
       if (!location) {
         throw new Error('Location is required');
