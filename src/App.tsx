@@ -12,6 +12,7 @@ import SunDayLight from './components/SunDayLight';
 import './App.css';
 import FavoriteCities from './components/FavoriteCities';
 import CityComparison from './components/CityComparison';
+import HourlyWeatherChart from './components/HourlyWeatherChart';
 
 const App = () => {
   const location = useWeatherStore((state) => state.location);
@@ -44,6 +45,8 @@ const App = () => {
             <WeatherHighlights weather={weather} />
 
             <HourlyForecast weather={weather} />
+
+            <HourlyWeatherChart weather={weather} />
 
             <div className="bottom-grid">
               <DailyForecast weather={weather} />
