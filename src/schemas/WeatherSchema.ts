@@ -53,3 +53,8 @@ export const WeatherResponseSchema = z.object({
   hourly: HourlyWeatherSchema,
   daily: DailyWeatherSchema,
 });
+
+export const PersistedWeatherSchema = z.object({
+  location: LocationSchema,
+  favorites: z.array(LocationSchema),
+})
