@@ -13,6 +13,7 @@ import './App.css';
 import FavoriteCities from './components/FavoriteCities';
 import CityComparison from './components/CityComparison';
 import HourlyWeatherChart from './components/HourlyWeatherChart';
+import RainOutlook from './components/RainOutlook';
 
 const App = () => {
   const location = useWeatherStore((state) => state.location);
@@ -41,6 +42,8 @@ const App = () => {
         {!loading && !error && weather && (
           <>
             <CurrentWeather weather={weather} />
+
+            <RainOutlook weather={weather} />
 
             <WeatherHighlights weather={weather} />
 

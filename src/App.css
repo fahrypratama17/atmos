@@ -910,7 +910,6 @@ a:focus-visible {
   border-radius: 10px;
 }
 
-
 @media (max-width: 600px) {
   .favorite-button {
     padding: 10px;
@@ -1263,7 +1262,6 @@ a:focus-visible {
   min-width: 0;
 }
 
-
 .chart-footer {
   display: flex;
   align-items: center;
@@ -1289,7 +1287,6 @@ a:focus-visible {
   font-size: 14px;
 }
 
-
 @media (max-width: 600px) {
   .weather-chart-heading {
     flex-wrap: wrap;
@@ -1310,5 +1307,150 @@ a:focus-visible {
   .chart-footer {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+.rain-outlook {
+  --rain-accent: #8bb8ff;
+
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  padding: 24px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+
+.rain-outlook--low {
+  --rain-accent: #8bd8ae;
+  background: #142820;
+  border-color: #2d5041;
+}
+
+.rain-outlook--moderate {
+  --rain-accent: #fbbf24;
+  background: #292719;
+  border-color: #554a25;
+}
+
+.rain-outlook--high {
+  --rain-accent: #8bb8ff;
+  background: #182e48;
+  border-color: #345b89;
+}
+
+.rain-outlook-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.rain-outlook-icon {
+  display: grid;
+  place-items: center;
+
+  min-width: 54px;
+  height: 54px;
+
+  color: var(--rain-accent);
+  background: #ffffff08;
+
+  border: 1px solid #ffffff15;
+  border-radius: 12px;
+}
+
+.rain-outlook-heading h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.rain-outlook-heading p {
+  margin-top: 6px;
+
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.rain-outlook-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.rain-hour {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  padding: 16px;
+
+  background: #0b11204d;
+
+  border: 1px solid #ffffff10;
+  border-radius: 10px;
+}
+
+.rain-hour > span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.rain-hour > svg {
+  color: var(--rain-accent);
+}
+
+.rain-hour strong {
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.rain-progress {
+  width: 100%;
+  height: 5px;
+
+  background: #ffffff15;
+  border-radius: 10px;
+
+  overflow: hidden;
+}
+
+.rain-progress-fill {
+  height: 100%;
+
+  background: var(--rain-accent);
+  border-radius: 10px;
+
+  transition: width 0.3s ease;
+}
+
+@media (max-width: 600px) {
+  .rain-outlook {
+    padding: 18px;
+    gap: 18px;
+  }
+
+  .rain-outlook-heading h2 {
+    font-size: 15px;
+  }
+
+  .rain-outlook-heading p {
+    font-size: 11px;
+  }
+
+  .rain-outlook-grid {
+    gap: 8px;
+  }
+
+  .rain-hour {
+    padding: 12px 8px;
+  }
+
+  .rain-hour strong {
+    font-size: 21px;
   }
 }

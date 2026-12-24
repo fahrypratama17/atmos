@@ -37,35 +37,33 @@ const RainOutlook = ({ weather }: RainOutlookProps) => {
       <div className="rain-outlook-heading">
         <div className="rain-outlook-icon">
           <Icon size={28} strokeWidth={1.7} />
-
-          <div>
-            <h2>{config.title}</h2>
-
-            <p>
-              Highest hourly chance: {maxProbability}% · Forecast until{' '}
-              {formatTime(peakTime)}
-            </p>
-          </div>
         </div>
+        <div>
+          <h2>{config.title}</h2>
 
-        <div className="rain-outlook-grid">
-          {hours.map((hour) => (
-            <div key={hour.time} className="rain-hour">
-              <p title={hour.time}>Until {formatTime(hour.time)}</p>
+          <p>
+            Highest hourly chance: {maxProbability}% · Forecast until{' '}
+            {formatTime(peakTime)}
+          </p>
+        </div>
+      </div>
+      <div className="rain-outlook-grid">
+        {hours.map((hour) => (
+          <div key={hour.time} className="rain-hour">
+            <p title={hour.time}>Until {formatTime(hour.time)}</p>
 
-              <Droplets size={20} />
+            <Droplets size={20} />
 
-              <strong>{hour.probability}%</strong>
+            <strong>{hour.probability}%</strong>
 
-              <div className="rain-progress" role="progressbar">
-                <div
-                  className="rain-progress-fill"
-                  style={{ width: `${hour.probability}` }}
-                />
-              </div>
+            <div className="rain-progress" role="progressbar">
+              <div
+                className="rain-progress-fill"
+                style={{ width: `${hour.probability}` }}
+              />
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
     </section>
   );
