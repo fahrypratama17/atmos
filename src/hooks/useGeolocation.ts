@@ -27,6 +27,7 @@ export function useGeolocation() {
         const result = LocationSchema.safeParse({
           id: DEVICE_LOCATION_ID,
           name: 'My Location',
+          country: 'User Country',
 
           latitude: Number(latitude.toFixed(2)),
           longitude: Number(longitude.toFixed(2)),
