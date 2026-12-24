@@ -1,0 +1,1 @@
+export const DEVICE_LOCATION_ID = -1
