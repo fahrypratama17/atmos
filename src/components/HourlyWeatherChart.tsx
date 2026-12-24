@@ -21,7 +21,8 @@ interface HourlyWeatherChartProps {
 const Chart_Range: ChartRange[] = [12, 24, 48];
 
 const HourlyWeatherChart = ({ weather }: HourlyWeatherChartProps) => {
-  const { range, setRange, chartData } = useHourlyChart(weather);
+  const { range, setRange, chartData, temperatureUnit } =
+    useHourlyChart(weather);
 
   return (
     <section className="panel weather-chart-panel">
@@ -74,8 +75,8 @@ const HourlyWeatherChart = ({ weather }: HourlyWeatherChartProps) => {
                 yAxisId="temperature"
                 orientation="left"
                 domain={['dataMin - 2', 'dataMax + 2']}
-                unit="°"
-                width={40}
+                unit={`°${temperatureUnit}`}
+                width={44}
                 tick={{ fill: '#fbbf24', fontSize: 11 }}
                 tickLine={false}
                 axisLine={false}
@@ -128,7 +129,7 @@ const HourlyWeatherChart = ({ weather }: HourlyWeatherChartProps) => {
                 yAxisId="temperature"
                 dataKey="temperature"
                 name="Temperature"
-                unit="°C"
+                unit={`°${temperatureUnit}`}
                 type="linear"
                 stroke="#fbbf24"
                 strokeWidth={2.5}

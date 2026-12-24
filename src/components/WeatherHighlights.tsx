@@ -2,7 +2,7 @@ import { Droplet, Thermometer, Umbrella, Wind } from 'lucide-react';
 import type { WeatherResponse } from '../types/type';
 import { getCurrentHourIndex } from '../utils/forecast';
 import StatCard from './StatCard';
-import { formatTemperature } from '../utils/weather';
+import { useWeatherUnit } from '../hooks/useWeatherUnit';
 
 interface WeatherHighlightsProps {
   weather: WeatherResponse;
@@ -13,6 +13,9 @@ const WeatherHighlights = ({ weather }: WeatherHighlightsProps) => {
 
   const hourlyIndex = getCurrentHourIndex(weather);
   const rainChance = hourly.precipitation_probability[hourlyIndex];
+
+  const { convertWind, convertTemp, windUnit, temperatureUnit } =
+    useWeatherUnit();
 
   return (
     <section className="highlights">
@@ -27,16 +30,16 @@ const WeatherHighlights = ({ weather }: WeatherHighlightsProps) => {
       <StatCard
         icon={Wind}
         label="Wind Speed"
-        value={current.wind_speed_10m}
-        unit=" km/h"
-        description="Current wind condition"
+        value={convertWind(weather.current.wind_speed_10m).toFixed(1)}
+        unit={` ${windUnit}`}
+        description="Current wind conditions"
       ></StatCard>
 
       <StatCard
         icon={Thermometer}
         label="Feels like"
-        value={formatTemperature(current.apparent_temperature)}
-        unit=" C"
+        value={Math.round(convertTemp(weather.current.apparent_temperature))}
+        unit={` °${temperatureUnit}`}
         description="Apparent temperature"
       ></StatCard>
 

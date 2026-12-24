@@ -9,6 +9,7 @@ import {
 import type { Location, WeatherResponse } from '../types/type';
 import WeatherIcon from './WeatherIcon';
 import { formatTemperature, getWeatherDescription } from '../utils/weather';
+import { useWeatherUnit } from '../hooks/useWeatherUnit';
 
 interface ComparisonWeatherCardProps {
   city: Location;
@@ -27,6 +28,8 @@ const ComparisonWeatherCard = ({
   error,
   onRetry,
 }: ComparisonWeatherCardProps) => {
+  const { formatTemp, formatWind } = useWeatherUnit();
+
   return (
     <article className="comparison-card">
       <div className="comparison-card-heading">
@@ -74,7 +77,7 @@ const ComparisonWeatherCard = ({
             />
 
             <strong>
-              {formatTemperature(weather.current.temperature_2m)}C
+              {formatTemp(weather.current.temperature_2m)}
             </strong>
 
             <p>{getWeatherDescription(weather.current.weather_code)}</p>
@@ -94,7 +97,7 @@ const ComparisonWeatherCard = ({
                 <Wind size={17} /> Wind Speed
               </p>
 
-              <strong>{weather.current.wind_speed_10m}</strong>
+              <strong>{formatWind(weather.current.wind_speed_10m)}</strong>
             </div>
 
             <div className="comparison-stat">
@@ -103,7 +106,7 @@ const ComparisonWeatherCard = ({
               </p>
 
               <strong>
-                {formatTemperature(weather.current.apparent_temperature)}C
+                {formatTemp(weather.current.apparent_temperature)}
               </strong>
             </div>
 

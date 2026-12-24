@@ -1,5 +1,6 @@
+import { useWeatherUnit } from '../hooks/useWeatherUnit';
 import type { WeatherResponse } from '../types/type';
-import { formatTemperature, getWeatherDescription } from '../utils/weather';
+import { getWeatherDescription } from '../utils/weather';
 import WeatherIcon from './WeatherIcon';
 
 interface CurrentWeatherProps {
@@ -7,7 +8,8 @@ interface CurrentWeatherProps {
 }
 
 const CurrentWeather = ({ weather }: CurrentWeatherProps) => {
-  const { current, daily } = weather;
+  const { convertTemp, formatTemp, temperatureUnit } = useWeatherUnit();
+  const { current } = weather;
   const isDay = current.is_day === 1;
 
   return (
@@ -17,20 +19,19 @@ const CurrentWeather = ({ weather }: CurrentWeatherProps) => {
       </div>
 
       <div className="current-temperature">
-        {formatTemperature(current.temperature_2m)}
+        {Math.round(convertTemp(weather.current.temperature_2m))}
 
-        <p>C</p>
+        <p>°{temperatureUnit}</p>
       </div>
 
       <h2>{getWeatherDescription(current.weather_code)}</h2>
 
-
       <div className="temperature-range">
-        <p>Feels like {formatTemperature(current.apparent_temperature)}</p>
+        <p>Feels like {formatTemp(weather.current.apparent_temperature)}</p>
 
-        <p>High {formatTemperature(daily.temperature_2m_max[0])}</p>
+        <p>High {formatTemp(weather.daily.temperature_2m_max[0])}</p>
 
-        <p>Low {formatTemperature(daily.temperature_2m_min[0])}</p>
+        <p>Low {formatTemp(weather.daily.temperature_2m_min[0])}</p>
       </div>
 
       <div className="hero-visual">

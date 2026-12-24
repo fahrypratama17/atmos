@@ -1,8 +1,9 @@
 import { Droplet } from 'lucide-react';
 import type { WeatherResponse } from '../types/type';
 import { getHourlyForecast } from '../utils/forecast';
-import { formatTemperature, formatTime } from '../utils/weather';
+import { formatTime } from '../utils/weather';
 import WeatherIcon from './WeatherIcon';
+import { useWeatherUnit } from '../hooks/useWeatherUnit';
 
 interface HourlyForecastProps {
   weather: WeatherResponse;
@@ -10,6 +11,7 @@ interface HourlyForecastProps {
 
 const HourlyForecast = ({ weather }: HourlyForecastProps) => {
   const hourlyForecast = getHourlyForecast(weather);
+  const { formatTemp } = useWeatherUnit();
 
   return (
     <section className="panel hourly-panel">
@@ -29,7 +31,7 @@ const HourlyForecast = ({ weather }: HourlyForecastProps) => {
 
             <WeatherIcon code={hour.code} isDay={hour.isDay} size={27} />
 
-            <strong>{formatTemperature(hour.temperature)}</strong>
+            <strong>{formatTemp(hour.temperature)}</strong>
 
             <small>
               <Droplet size={12} /> {hour.rain ?? '-'}

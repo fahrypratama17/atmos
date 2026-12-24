@@ -2,6 +2,7 @@ import { GitCompareArrows, MapPin, Thermometer, X } from 'lucide-react';
 import { useCityComparison } from '../hooks/useCityComparison';
 import CitySearch from './CitySearch';
 import ComparisonWeatherCard from './ComparisonWeatherCard';
+import { useWeatherUnit } from '../hooks/useWeatherUnit';
 
 const CityComparison = () => {
   const {
@@ -16,10 +17,14 @@ const CityComparison = () => {
     clearComparison,
   } = useCityComparison();
 
+  const { temperatureUnit, convertTempDifference } = useWeatherUnit();
+
   const difference =
     temperatureDifference === null
       ? null
-      : Math.round(Math.abs(temperatureDifference) * 10) / 10;
+      : Math.round(
+          Math.abs(convertTempDifference(temperatureDifference)) * 10,
+        ) / 10;
 
   return (
     <section className="panel comparison-panel">
@@ -95,19 +100,21 @@ const CityComparison = () => {
         )}
       </div>
 
-      {comparisonCity && !isSameCity && difference !== null && (
-        <div className="comparison-summary">
-          <Thermometer size={20} />
+      {temperatureDifference !== null &&
+        difference !== null &&
+        comparisonCity && (
+          <div className="comparison-summary">
+            <Thermometer size={20} />
 
-          <p>
-            {difference === 0
-              ? 'Both cities have approximately the same temperature.'
-              : temperatureDifference! > 0
-                ? `${primaryCity.name} is ${difference}°C warmer than ${comparisonCity.name}.`
-                : `${comparisonCity.name} is ${difference}°C warmer than ${primaryCity.name}.`}
-          </p>
-        </div>
-      )}
+            <p>
+              {difference === 0
+                ? 'Both cities have approximately the same temperature.'
+                : temperatureDifference! > 0
+                  ? `${primaryCity.name} is ${difference}°${temperatureUnit} warmer than ${comparisonCity.name}.`
+                  : `${comparisonCity.name} is ${difference}°${temperatureUnit} warmer than ${primaryCity.name}.`}
+            </p>
+          </div>
+        )}
     </section>
   );
 };

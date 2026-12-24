@@ -2,7 +2,7 @@ import {
   CitySearchSchema,
   GeocodingResponseSchema,
   WeatherResponseSchema,
-} from '../schemas/weatherSchema';
+} from '../schemas/WeatherSchema';
 import type { Location, WeatherResponse } from '../types/type';
 
 const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search';
@@ -52,6 +52,9 @@ export async function getWeather(
     latitude: latitude.toString(),
     longitude: longitude.toString(),
 
+    temperature_unit: 'celcius',
+    wind_speed_unit: 'kmh',
+
     current: [
       'temperature_2m',
       'apparent_temperature',
@@ -92,7 +95,7 @@ export async function getWeather(
   const result = WeatherResponseSchema.safeParse(await response.json());
 
   if (!result.success) {
-    throw new Error("Invalid weather response from API")
+    throw new Error('Invalid weather response from API');
   }
 
   return result.data;

@@ -1,7 +1,11 @@
 import { Droplet } from 'lucide-react';
 import type { WeatherResponse } from '../types/type';
-import { formatDate, formatTemperature, getWeatherDescription } from '../utils/weather';
+import {
+  formatDate,
+  getWeatherDescription,
+} from '../utils/weather';
 import WeatherIcon from './WeatherIcon';
+import { useWeatherUnit } from '../hooks/useWeatherUnit';
 
 interface DailyForecastProps {
   weather: WeatherResponse;
@@ -9,6 +13,7 @@ interface DailyForecastProps {
 
 const DailyForecast = ({ weather }: DailyForecastProps) => {
   const { daily } = weather;
+  const { formatTemp } = useWeatherUnit();
 
   return (
     <section className="panel daily-panel">
@@ -29,19 +34,16 @@ const DailyForecast = ({ weather }: DailyForecastProps) => {
               {getWeatherDescription(daily.weather_code[index])}
             </span>
 
-            <span className='daily-rain'>
+            <span className="daily-rain">
               <Droplet size={14} />
-
               {daily.precipitation_probability_max[index]}%
             </span>
 
-            <div className='daily-temperature'>
-              <span>
-                {formatTemperature(daily.temperature_2m_min[index])}
-              </span>
+            <div className="daily-temperature">
+              <span>{formatTemp(weather.daily.temperature_2m_min[index])}</span>
 
               <strong>
-                {formatTemperature(daily.temperature_2m_max[index])}
+                {formatTemp(weather.daily.temperature_2m_max[index])}
               </strong>
             </div>
           </div>
