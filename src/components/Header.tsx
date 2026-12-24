@@ -1,6 +1,7 @@
 import { CloudSun, RefreshCw } from 'lucide-react';
 import type { Location } from '../types/type';
 import CitySearch from './CitySearch';
+import MyLocationButton from './MyLocationButton';
 
 interface HeaderProps {
   onSelectCity: (city: Location) => void;
@@ -21,14 +22,18 @@ const Header = ({ onSelectCity, onRefresh, loading }: HeaderProps) => {
 
       <CitySearch onSelectCity={onSelectCity} />
 
-      <button
-        className="icon-button refresh-button"
-        onClick={onRefresh}
-        disabled={loading}
-        title="Refresh weather"
-      >
-        <RefreshCw size={20} className={loading ? 'spin' : ''} />
-      </button>
+      <div className="header-actions">
+        <MyLocationButton />
+
+        <button
+          className="icon-button refresh-button"
+          onClick={onRefresh}
+          disabled={loading}
+          title="Refresh weather"
+        >
+          <RefreshCw size={20} className={loading ? 'spin' : ''} />
+        </button>
+      </div>
     </header>
   );
 };

@@ -1454,3 +1454,98 @@ a:focus-visible {
     font-size: 21px;
   }
 }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.location-control {
+  position: relative;
+}
+
+.location-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 0 14px;
+
+  color: var(--primary);
+  white-space: nowrap;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.location-button span {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.location-button:hover:not(:disabled) {
+  background: #243b5b;
+  border-color: var(--primary);
+}
+
+.location-error {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+
+  z-index: 30;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  width: min(280px, 75vw);
+  padding: 14px;
+
+  background: #33202a;
+  color: #fca5a5;
+
+  border: 1px solid #743d46;
+  border-radius: 10px;
+
+  box-shadow: 0 8px 24px #0003;
+}
+
+.location-error > svg {
+  flex-shrink: 0;
+}
+
+.location-error p {
+  flex: 1;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.location-error-close {
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+
+  background: transparent;
+  color: #fca5a5;
+  border: none;
+}
+
+@media (max-width: 600px) {
+  .header-actions {
+    margin-left: auto;
+  }
+
+  .location-button {
+    padding: 0 10px;
+  }
+
+  .location-button span {
+    display: none;
+  }
+}
