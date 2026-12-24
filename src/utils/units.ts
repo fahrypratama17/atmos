@@ -19,7 +19,7 @@ export function convertWindSpeed(value: number, unit: WindUnit): number {
   return value;
 }
 
-export function formatTemperature(
+export function dataTemperatures(
   value: number,
   unit: TemperatureUnit,
 ): string {
