@@ -14,6 +14,7 @@ import FavoriteCities from './components/FavoriteCities';
 import CityComparison from './components/CityComparison';
 import HourlyWeatherChart from './components/HourlyWeatherChart';
 import RainOutlook from './components/RainOutlook';
+import UnitSettings from './components/UnitSettings';
 
 const App = () => {
   const location = useWeatherStore((state) => state.location);
@@ -30,6 +31,8 @@ const App = () => {
 
       <main className="dashboard">
         <PageHeading location={location} time={weather?.current.time} />
+
+        <UnitSettings />
 
         <FavoriteCities />
 
