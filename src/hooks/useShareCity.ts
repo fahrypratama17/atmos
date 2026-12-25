@@ -17,19 +17,20 @@ export function useShareCity() {
 
   const canShare = location.id !== DEVICE_LOCATION_ID;
 
+  const shareUrl = canShare ? buildCityUrl(location).toString() : null;
+
   async function shareCity() {
-    if (!canShare) {
+    if (!shareUrl) {
       return;
     }
 
     try {
-      const url = buildCityUrl(location);
+      await navigator.clipboard.writeText(shareUrl);
 
-      (await navigator.clipboard.writeText(url.toString()),
-        setFeedback({
-          cityId: location.id,
-          status: 'success',
-        }));
+      setFeedback({
+        cityId: location.id,
+        status: 'success',
+      });
     } catch {
       setFeedback({
         cityId: location.id,
@@ -40,6 +41,7 @@ export function useShareCity() {
 
   return {
     shareCity,
+    shareUrl,
     canShare,
     status,
   };
