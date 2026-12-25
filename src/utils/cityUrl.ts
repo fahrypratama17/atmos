@@ -1,4 +1,4 @@
-import { DEVICE_LOCATION_ID } from '../const/location';
+import { DEVICE_LOCATION_ID, isNamedCity } from '../const/location';
 import type { Location } from '../types/type';
 
 const LOCATION_PARAMS = ['city', 'id', 'lat', 'lon', 'country', 'admin1'];
@@ -14,6 +14,10 @@ export type CityReference =
     };
 
 function applyCityParams(url: URL, location: Location): URL {
+  if (!isNamedCity(location.id)) {
+    return url;
+  }
+
   LOCATION_PARAMS.forEach((param) => {
     url.searchParams.delete(param);
   });

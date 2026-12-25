@@ -1,8 +1,15 @@
 import { Star } from 'lucide-react';
 import { useFavoriteButton } from '../hooks/useFavoriteButton';
+import { isNamedCity } from '../const/location';
+import { useWeatherStore } from '../stores/weatherStore';
 
 const FavoriteButton = () => {
+  const location = useWeatherStore((state) => state.location);
   const { isFavorite, handleToggleFavorite } = useFavoriteButton();
+
+  if (!isNamedCity(location.id)) {
+    return null;
+  }
 
   return (
     <button

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useWeatherStore } from '../stores/weatherStore';
-import { DEVICE_LOCATION_ID } from '../const/location';
+import { isNamedCity } from '../const/location';
 import { buildCityUrl } from '../utils/cityUrl';
 
 type ShareStatus = 'idle' | 'success' | 'error';
@@ -15,7 +15,7 @@ export function useShareCity() {
 
   const status = feedback?.cityId === location.id ? feedback.status : 'idle';
 
-  const canShare = location.id !== DEVICE_LOCATION_ID;
+  const canShare = isNamedCity(location.id);
 
   const shareUrl = canShare ? buildCityUrl(location).toString() : null;
 

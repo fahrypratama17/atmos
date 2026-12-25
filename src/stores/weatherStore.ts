@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import type { Location } from '../types/type';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { PersistedWeatherSchema } from '../schemas/WeatherSchema';
+import { isNamedCity } from '../const/location';
 
 interface WeatherStore {
   location: Location;
@@ -32,6 +33,10 @@ export const useWeatherStore = create<WeatherStore>()(
       },
 
       toggleFavorite: (city) => {
+        if (!isNamedCity(city.id)) {
+          return;
+        }
+
         set((state) => {
           const exists = state.favorites.some(
             (favorite) => favorite.id === city.id,
@@ -58,8 +63,8 @@ export const useWeatherStore = create<WeatherStore>()(
       storage: createJSONStorage(() => localStorage),
 
       partialize: (state) => ({
-        location: state.location,
-        favorites: state.favorites,
+        location: isNamedCity(state.location.id) ? state.location : Default_loc,
+        favorites: state.favorites.filter((city) => isNamedCity(city.id)),
       }),
 
       merge: (persistedState, currentState) => {
