@@ -1630,3 +1630,103 @@ a:focus-visible {
     flex: 1;
   }
 }
+
+.page-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.share-city-control {
+  position: relative;
+}
+
+.share-city-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 42px;
+  padding: 10px 14px;
+
+  background: var(--surface);
+  color: var(--primary);
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.share-city-button:hover {
+  background: #243b5b;
+  border-color: var(--primary);
+}
+
+.share-city-button.share-success {
+  background: #142820;
+  border-color: #2d5041;
+  color: #8bd8ae;
+}
+
+.share-error {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+
+  z-index: 20;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  width: min(260px, 75vw);
+  padding: 12px;
+
+  background: #33202a;
+  color: #fca5a5;
+
+  border: 1px solid #743d46;
+  border-radius: 8px;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.share-error svg {
+  flex-shrink: 0;
+}
+
+.url-error {
+  padding: 14px;
+
+  background: #33202a;
+  color: #fca5a5;
+
+  border: 1px solid #743d46;
+  border-radius: 10px;
+
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .page-heading-actions {
+    gap: 6px;
+  }
+
+  .share-city-button {
+    padding: 10px;
+  }
+
+  .share-city-button span {
+    display: none;
+  }
+}

@@ -15,8 +15,10 @@ import CityComparison from './components/CityComparison';
 import HourlyWeatherChart from './components/HourlyWeatherChart';
 import RainOutlook from './components/RainOutlook';
 import UnitSettings from './components/UnitSettings';
+import { useCityUrlSync } from './hooks/useCityUrlSync';
 
 const App = () => {
+  const { urlError } = useCityUrlSync();
   const location = useWeatherStore((state) => state.location);
   const setLocation = useWeatherStore((state) => state.setLocation);
   const { weather, loading, error, refreshWeather } = useWeather(location);
@@ -30,6 +32,12 @@ const App = () => {
       />
 
       <main className="dashboard">
+        {urlError && (
+          <div className="url-error" role="alert">
+            {urlError}
+          </div>
+        )}
+
         <PageHeading location={location} time={weather?.current.time} />
 
         <UnitSettings />

@@ -2,6 +2,7 @@ import { MapPin } from 'lucide-react';
 import type { Location } from '../types/type';
 import { formatDate } from '../utils/weather';
 import FavoriteButton from './FavoriteButton';
+import ShareCityButton from './ShareCityButton';
 
 interface PageHeadingProps {
   location: Location;
@@ -23,7 +24,11 @@ const PageHeading = ({ location, time }: PageHeadingProps) => {
         <p>{time ? formatDate(time) : 'Your local weather forecast'}</p>
       </div>
 
+      <div className='page-heading-actions'>
       <FavoriteButton />
+
+      <ShareCityButton />
+      </div>
     </section>
   );
 };
