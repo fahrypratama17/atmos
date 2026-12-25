@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useWeatherStore } from '../stores/weatherStore';
-import { LocationSchema } from '../schemas/weatherSchema';
+import { LocationSchema } from '../schemas/WeatherSchema';
 import { DEVICE_LOCATION_ID } from '../const/location';
 
 export function useGeolocation() {

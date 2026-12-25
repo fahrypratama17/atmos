@@ -1,5 +1,5 @@
 import type z from 'zod';
-import type { CurrentWeatherSchema, DailyWeatherSchema, GeocodingResponseSchema, HourlyWeatherSchema, LocationSchema, WeatherResponseSchema } from '../schemas/weatherSchema';
+import type { CurrentWeatherSchema, DailyWeatherSchema, GeocodingResponseSchema, HourlyWeatherSchema, LocationSchema, WeatherResponseSchema } from '../schemas/WeatherSchema';
 
 export type Location = z.infer<typeof LocationSchema>;
 export type GeocodingResponse = z.infer<typeof GeocodingResponseSchema>
