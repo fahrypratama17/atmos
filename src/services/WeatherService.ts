@@ -2,6 +2,7 @@ import {
   CitySearchSchema,
   GeocodingResponseSchema,
   WeatherResponseSchema,
+  LocationSchema,
 } from '../schemas/WeatherSchema';
 import type { Location, WeatherResponse } from '../types/type';
 
@@ -52,7 +53,7 @@ export async function getWeather(
     latitude: latitude.toString(),
     longitude: longitude.toString(),
 
-    temperature_unit: 'celcius',
+    temperature_unit: 'celsius',
     wind_speed_unit: 'kmh',
 
     current: [
@@ -96,6 +97,40 @@ export async function getWeather(
 
   if (!result.success) {
     throw new Error('Invalid weather response from API');
+  }
+
+  return result.data;
+}
+
+export async function getCityById(
+  id: number,
+  signal?: AbortSignal,
+): Promise<Location> {
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    throw new Error('Invalid city ID.');
+  }
+
+  const params = new URLSearchParams({
+    id: id.toString(),
+  });
+
+  const response = await fetch(
+    `https://geocoding-api.open-meteo.com/v1/get?${params.toString()}`,
+    { signal },
+  );
+
+  if (!response.ok) {
+    throw new Error('Failed to get city information.');
+  }
+
+  const result = LocationSchema.safeParse(await response.json());
+
+  if (!result.success) {
+    throw new Error('Invalid city response from API');
+  }
+
+  if (result.data.id !== id) {
+    throw new Error('City ID does not match,.');
   }
 
   return result.data;
