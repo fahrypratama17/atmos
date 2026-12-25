@@ -27,3 +27,5 @@ const MapController = ({ location, onSelectLocation }: MapControllerProps) => {
 
   return null;
 };
+
+export default MapController;
