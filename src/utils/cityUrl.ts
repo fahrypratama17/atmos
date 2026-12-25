@@ -1,13 +1,20 @@
 import { DEVICE_LOCATION_ID } from '../const/location';
-import { LocationSchema } from '../schemas/WeatherSchema';
 import type { Location } from '../types/type';
 
-const Location_Params = ['city', 'id', 'lat', 'lon', 'country', 'admin1'];
+const LOCATION_PARAMS = ['city', 'id', 'lat', 'lon', 'country', 'admin1'];
 
-export function buildCityUrl(location: Location): URL {
-  const url = new URL(window.location.href);
+export type CityReference =
+  | {
+      type: 'id';
+      id: number;
+    }
+  | {
+      type: 'name';
+      name: string;
+    };
 
-  Location_Params.forEach((param) => {
+function applyCityParams(url: URL, location: Location): URL {
+  LOCATION_PARAMS.forEach((param) => {
     url.searchParams.delete(param);
   });
 
@@ -19,54 +26,46 @@ export function buildCityUrl(location: Location): URL {
 
   url.searchParams.set('id', location.id.toString());
 
-  url.searchParams.set('lat', location.latitude.toString());
-
-  url.searchParams.set('lon', location.longitude.toString());
-
-  if (location.admin1) {
-    url.searchParams.set('admin1', location.admin1);
-  }
-
   return url;
 }
 
-export function getCityFromUrl(params: URLSearchParams): Location | null {
-  const city = params.get('city');
+export function buildCityUrl(location: Location): URL {
+  const url = new URL(window.location.origin);
+
+  url.pathname = window.location.pathname;
+
+  return applyCityParams(url, location);
+}
+
+export function getCityFromUrl(params: URLSearchParams): CityReference | null {
   const id = params.get('id');
-  const lat = params.get('lat');
-  const lon = params.get('lon');
+  const city = params.get('city')?.trim();
 
-  if (!city?.trim() || !id?.trim() || !lat?.trim() || !lon?.trim()) {
-    return null;
+  if (id !== null) {
+    const cityId = Number(id);
+
+    if (!/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(cityId)) {
+      throw new Error('Invalid city ID in URL.');
+    }
+
+    return {
+      type: 'id',
+      id: cityId,
+    };
   }
 
-  const cityId = Number(id);
-
-  if (!Number.isInteger(cityId) || cityId <= 0) {
-    return null;
+  if (city) {
+    return {
+      type: 'name',
+      name: city,
+    };
   }
 
-  const result = LocationSchema.safeParse({
-    id: cityId,
-    name: city,
-
-    latitude: Number(lat),
-    longitude: Number(lon),
-
-    country: params.get('country') ?? undefined,
-
-    admin1: params.get('admin1') ?? undefined,
-  });
-
-  if (!result.success) {
-    return null;
-  }
-
-  return result.data;
+  return null;
 }
 
 export function updateCityUrl(location: Location) {
-  const url = buildCityUrl(location);
+  const url = applyCityParams(new URL(window.location.href), location);
 
   if (url.href === window.location.href) {
     return;
