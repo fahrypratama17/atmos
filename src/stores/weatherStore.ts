@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import type { Location } from '../types/type';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import { PersistedWeatherSchema } from '../schemas/weatherSchema';
+import { PersistedWeatherSchema } from '../schemas/WeatherSchema';
 
 interface WeatherStore {
   location: Location;
