@@ -16,6 +16,7 @@ import HourlyWeatherChart from './components/HourlyWeatherChart';
 import RainOutlook from './components/RainOutlook';
 import UnitSettings from './components/UnitSettings';
 import { useCityUrlSync } from './hooks/useCityUrlSync';
+import WeatherMap from './components/WeatherMap';
 
 const App = () => {
   const { urlError } = useCityUrlSync();
@@ -43,6 +44,8 @@ const App = () => {
         <UnitSettings />
 
         <FavoriteCities />
+
+        <WeatherMap weather={weather} loading={loading} error={error} />
 
         <WeatherStatus
           loading={loading}
