@@ -2,7 +2,7 @@ import { AlertCircle, Check, Share2 } from 'lucide-react';
 import { useShareCity } from '../hooks/useShareCity';
 
 const ShareCityButton = () => {
-  const { shareCity, canShare, status } = useShareCity();
+  const { shareCity, shareUrl, canShare, status } = useShareCity();
 
   if (!canShare) {
     return null;
@@ -22,10 +22,22 @@ const ShareCityButton = () => {
         <p>{isCopied ? 'Link copied!' : 'Share city'}</p>
       </button>
 
-      {status === 'error' && (
+      {status === 'error' && shareUrl && (
         <p className="share-error" role="alert">
           <AlertCircle size={15} />
-          Unable to copy. Copy the URL from your address bar instead.
+
+          <div>
+            <p>Unable to copy. Copy the URL from your address bar instead.</p>
+
+            <input
+              type="text"
+              value={shareUrl}
+              readOnly
+              onFocus={(event) => {
+                event.currentTarget.select();
+              }}
+            />
+          </div>
         </p>
       )}
     </div>
