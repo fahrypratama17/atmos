@@ -1,13 +1,28 @@
-import { useState } from 'react';
+import { useSearchParams } from 'react-router';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useWeatherStore } from '../stores/weatherStore';
-import type { Location } from '../types/type';
 import { useWeather } from './useWeather';
+import { cityReferenceQuery } from '../utils/cityRoute';
+import type { Location } from '../types/type';
 
 export function useCityComparison() {
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const queryClient = useQueryClient();
+
   const primaryCity = useWeatherStore((state) => state.location);
+
   const favorites = useWeatherStore((state) => state.favorites);
 
-  const [comparisonCity, setComparisonCity] = useState<Location | null>(null);
+  const comparisonRef = searchParams.get('compare')?.trim() ?? '';
+
+  const comparisonQuery = useQuery({
+    ...cityReferenceQuery(comparisonRef),
+
+    enabled: comparisonRef.length > 0,
+  });
+
+  const comparisonCity = comparisonQuery.data ?? null;
 
   const isSameCity =
     comparisonCity !== null && primaryCity.id === comparisonCity.id;
@@ -21,11 +36,28 @@ export function useCityComparison() {
   );
 
   function selectComparisonCity(city: Location) {
-    setComparisonCity(city);
+    queryClient.setQueryData(
+      cityReferenceQuery(city.id.toString()).queryKey,
+      city,
+    );
+
+    setSearchParams((previous) => {
+      const params = new URLSearchParams(previous);
+
+      params.set('compare', city.id.toString());
+
+      return params;
+    });
   }
 
   function clearComparison() {
-    setComparisonCity(null);
+    setSearchParams((previous) => {
+      const params = new URLSearchParams(previous);
+
+      params.delete('compare');
+
+      return params;
+    });
   }
 
   const temperatureDifference =
@@ -42,8 +74,15 @@ export function useCityComparison() {
     comparisonWeather,
 
     availableCities,
+
     isSameCity,
     temperatureDifference,
+
+    hasComparison: Boolean(comparisonRef),
+
+    comparisonResolving: comparisonQuery.isLoading,
+
+    comparisonResolveError: comparisonQuery.error?.message ?? null,
 
     selectComparisonCity,
     clearComparison,
