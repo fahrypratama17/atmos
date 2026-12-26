@@ -1,82 +1,26 @@
-import { useWeather } from './hooks/useWeather';
-import { useWeatherStore } from './stores/weatherStore';
-import Header from './components/Header';
-import PageHeading from './components/PageHeading';
-import Footer from './components/Footer';
-import WeatherStatus from './components/WeatherStatus';
-import CurrentWeather from './components/CurrentWeather';
-import WeatherHighlights from './components/WeatherHighlights';
-import HourlyForecast from './components/HourlyForecast';
-import DailyForecast from './components/DailyForecast';
-import SunDayLight from './components/SunDayLight';
+import { Route, Routes } from 'react-router';
 import './App.css';
-import FavoriteCities from './components/FavoriteCities';
-import CityComparison from './components/CityComparison';
-import HourlyWeatherChart from './components/HourlyWeatherChart';
-import RainOutlook from './components/RainOutlook';
-import UnitSettings from './components/UnitSettings';
-import { useCityUrlSync } from './hooks/useCityUrlSync';
-import WeatherMap from './components/WeatherMap';
+import AppLayout from './layout/AppLayout';
+import DashboardPage from './pages/DashboardPage';
+import MapPage from './pages/MapPage';
+import ComparePage from './pages/ComparePage';
+import NotFoundPage from './pages/NotFoundPage';
 
 const App = () => {
-  const { urlError } = useCityUrlSync();
-  const location = useWeatherStore((state) => state.location);
-  const setLocation = useWeatherStore((state) => state.setLocation);
-  const { weather, loading, error, refreshWeather } = useWeather(location);
-
   return (
-    <div className="app">
-      <Header
-        onSelectCity={setLocation}
-        onRefresh={refreshWeather}
-        loading={loading}
-      />
+    <Routes>
+      <Route element={<AppLayout />}>
+        <Route index element={<DashboardPage />} />
 
-      <main className="dashboard">
-        {urlError && (
-          <div className="url-error" role="alert">
-            {urlError}
-          </div>
-        )}
+        <Route path="city/:city" element={<DashboardPage />} />
 
-        <PageHeading location={location} time={weather?.current.time} />
+        <Route path="map" element={<MapPage />} />
 
-        <UnitSettings />
+        <Route path="compare" element={<ComparePage />} />
+      </Route>
 
-        <FavoriteCities />
-
-        <WeatherMap weather={weather} loading={loading} error={error} />
-
-        <WeatherStatus
-          loading={loading}
-          error={error}
-          onRetry={refreshWeather}
-        />
-
-        {!loading && !error && weather && (
-          <>
-            <CurrentWeather weather={weather} />
-
-            <RainOutlook weather={weather} />
-
-            <WeatherHighlights weather={weather} />
-
-            <HourlyForecast weather={weather} />
-
-            <HourlyWeatherChart weather={weather} />
-
-            <div className="bottom-grid">
-              <DailyForecast weather={weather} />
-              <SunDayLight weather={weather} />
-            </div>
-          </>
-        )}
-
-        <CityComparison />
-      </main>
-
-      <Footer />
-    </div>
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
   );
 };
 export default App;
