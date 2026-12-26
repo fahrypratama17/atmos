@@ -1,39 +1,49 @@
 import { useState } from 'react';
 import { useWeatherStore } from '../stores/weatherStore';
 import { isNamedCity } from '../const/location';
-import { buildCityUrl } from '../utils/cityUrl';
+import { useLocation } from 'react-router';
+import { buildPagePath, getRoutePage } from '../utils/cityRoute';
 
 type ShareStatus = 'idle' | 'success' | 'error';
 
 export function useShareCity() {
   const location = useWeatherStore((state) => state.location);
 
+  const routerLocation = useLocation();
+
   const [feedback, setFeedback] = useState<{
-    cityId: number;
+    url: string;
     status: ShareStatus;
   } | null>(null);
 
-  const status = feedback?.cityId === location.id ? feedback.status : 'idle';
+  const page = getRoutePage(routerLocation.pathname);
+
+  const params = new URLSearchParams(routerLocation.search);
 
   const canShare = isNamedCity(location.id);
 
-  const shareUrl = canShare ? buildCityUrl(location).toString() : null;
+  const shareUrl = canShare
+    ? new URL(
+        buildPagePath(page, location, params.get('compare')),
+        window.location.origin,
+      ).toString()
+    : null;
+
+  const status = feedback?.status === shareUrl ? feedback.status : 'idle';
 
   async function shareCity() {
-    if (!shareUrl) {
-      return;
-    }
+    if (!shareUrl) return;
 
     try {
       await navigator.clipboard.writeText(shareUrl);
 
       setFeedback({
-        cityId: location.id,
+        url: shareUrl,
         status: 'success',
       });
     } catch {
       setFeedback({
-        cityId: location.id,
+        url: shareUrl,
         status: 'error',
       });
     }
