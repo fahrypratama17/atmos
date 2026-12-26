@@ -1,74 +1,90 @@
 import { useEffect, useState } from 'react';
+import { useLocation, useMatch, useNavigate } from 'react-router';
+import { useQueryClient } from '@tanstack/react-query';
 import { useWeatherStore } from '../stores/weatherStore';
-import { searchCity, getCityById } from '../services/WeatherService';
-import { getCityFromUrl, updateCityUrl } from '../utils/cityUrl';
+import { isNamedCity } from '../const/location';
+import {
+  buildPagePath,
+  getRoutePage,
+  cityReferenceQuery,
+} from '../utils/cityRoute';
 
 export function useCityUrlSync() {
+  const routerLocation = useLocation();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const cityMatch = useMatch('/city/:city');
   const [urlError, setUrlError] = useState<string | null>(null);
+  const [resolving, setResolving] = useState(false);
+  const { pathname, search } = routerLocation;
+  const page = getRoutePage(pathname);
+  const pathCity = cityMatch?.params.city;
 
   useEffect(() => {
-    let controller: AbortController | null = null;
-
+    let active = true;
     let applyingUrl = false;
 
+    const params = new URLSearchParams(search);
+    const cityReference = pathCity ?? params.get('id') ?? params.get('city');
+    const comparisonRef = params.get('compare');
+
+    function syncRoute(
+      location: ReturnType<typeof useWeatherStore.getState>['location'],
+    ) {
+      const nextPath = buildPagePath(page, location, comparisonRef);
+
+      if (nextPath !== pathname + search) {
+        navigate(nextPath, {
+          replace: true,
+        });
+      }
+    }
+
     async function syncFromUrl() {
-      controller?.abort();
+      setUrlError(null);
 
-      const requestController = new AbortController();
+      if (!cityReference) {
+        syncRoute(useWeatherStore.getState().location);
+        setResolving(false);
 
-      controller = requestController;
+        return;
+      }
+
+      setResolving(true);
 
       try {
-        const params = new URLSearchParams(window.location.search);
+        const city = await queryClient.fetchQuery(
+          cityReferenceQuery(cityReference),
+        );
 
-        const reference = getCityFromUrl(params);
+        if (!active) return;
 
-        if (!reference) {
-          updateCityUrl(useWeatherStore.getState().location);
-
-          setUrlError(null);
-
-          return;
-        }
-
-        const location =
-          reference.type === 'id'
-            ? await getCityById(reference.id, requestController.signal)
-            : ((
-                await searchCity(reference.name, requestController.signal)
-              )[0] ?? null);
-
-        if (requestController.signal.aborted) {
-          return;
-        }
-
-        if (!location) {
-          throw new Error('City could not be found.');
-        }
+        queryClient.setQueryData(
+          cityReferenceQuery(city.id.toString()).queryKey,
+          city,
+        );
 
         applyingUrl = true;
 
         try {
-          useWeatherStore.getState().setLocation(location);
+          useWeatherStore.getState().setLocation(city);
         } finally {
           applyingUrl = false;
         }
 
-        updateCityUrl(location);
-
-        setUrlError(null);
+        syncRoute(city);
       } catch (error) {
-        if (requestController.signal.aborted) {
-          return;
-        }
+        if (!active) return;
 
         setUrlError(
           error instanceof Error
             ? error.message
-            : 'Failed to load city from URL.',
+            : 'Failed to resolve city from URL.',
         );
-
-        updateCityUrl(useWeatherStore.getState().location);
+      } finally {
+        if (active) {
+          setResolving(false);
+        }
       }
     }
 
@@ -77,31 +93,32 @@ export function useCityUrlSync() {
         return;
       }
 
-      controller?.abort();
+      active = false;
 
-      updateCityUrl(state.location);
-
+      setResolving(false);
       setUrlError(null);
+
+      if (isNamedCity(state.location.id)) {
+        queryClient.setQueryData(
+          cityReferenceQuery(state.location.id.toString()).queryKey,
+          state.location,
+        );
+      }
+
+      syncRoute(state.location);
     });
 
     void syncFromUrl();
 
-    const handlePopState = () => {
-      void syncFromUrl();
-    };
-
-    window.addEventListener('popstate', handlePopState);
-
     return () => {
-      controller?.abort();
+      active = false;
 
       unsubscribe();
-
-      window.removeEventListener('popstate', handlePopState);
     };
-  }, []);
+  }, [pathname, search, pathCity, page, navigate, queryClient]);
 
   return {
     urlError,
+    resolving,
   };
 }
