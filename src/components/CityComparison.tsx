@@ -15,6 +15,10 @@ const CityComparison = () => {
     temperatureDifference,
     selectComparisonCity,
     clearComparison,
+
+    hasComparison,
+    comparisonResolving,
+    comparisonResolveError,
   } = useCityComparison();
 
   const { temperatureUnit, convertTempDifference } = useWeatherUnit();
@@ -35,8 +39,11 @@ const CityComparison = () => {
           <h2>Compare cities</h2>
         </div>
 
-        {comparisonCity && (
-          <button className="comparison-clear" onClick={clearComparison}>
+        {hasComparison && (
+          <button
+            className="comparison-clear"
+            onClick={clearComparison}
+          >
             <X size={18} />
           </button>
         )}
@@ -67,6 +74,14 @@ const CityComparison = () => {
       {isSameCity && (
         <div className="comparison-warning" role="alert">
           Please select a diferent city to compare.
+        </div>
+      )}
+
+      {comparisonResolving && <p role="status">Finding comparison city...</p>}
+
+      {comparisonResolveError && (
+        <div className="comparison-warning" role="alert">
+          {comparisonResolveError}
         </div>
       )}
 
